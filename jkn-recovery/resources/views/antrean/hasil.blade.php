@@ -32,7 +32,7 @@
 
 <div class="chips2">
     <span class="pill warn">{{ $pesan['perkiraan'] }}</span>
-    <span class="pill">Data Anda masih tersimpan di sini</span>
+    <span class="pill">Isian Anda masih aman di layar ini</span>
 </div>
 
 <div class="card soft">
@@ -45,16 +45,16 @@
     </dl>
 </div>
 
-@if (in_array($status, ['sibuk', 'timeout']))
-<a class="btn sec" href="{{ route('antrean.manual') }}">Daftar langsung di faskes</a>
-@endif
-
 <div class="aksi">
     @if ($pesan['tunggu'])
     <a class="btn" href="{{ route('antrean.proses', ['tunggu' => 1]) }}">Tunggu sebentar lagi</a>
     <a class="btn sec" href="{{ route('antrean.proses') }}">Coba Lagi</a>
     @else
     <a class="btn" href="{{ route('antrean.proses') }}">Coba Lagi</a>
+    @endif
+
+    @if (in_array($status, ['sibuk', 'timeout']))
+    <a class="btn sec" href="{{ route('antrean.manual') }}">Daftar langsung di faskes</a>
     @endif
 
     <details class="bantuan">

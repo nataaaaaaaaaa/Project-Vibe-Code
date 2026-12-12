@@ -16,8 +16,10 @@
         <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
         <dl class="dl">
             <dt>Peserta</dt><dd>Rani (data contoh)</dd>
-            <dt>Kartu</dt><dd>Bawa kartu fisik atau tampilkan kartu digital</dd>
-            <dt>Percobaan daring</dt><dd>{{ $percobaan }} kali belum berhasil</dd>
+            <dt>Kartu</dt><dd>Bawa kartu JKN-KIS dan kartu identitas</dd>
+            @if ($percobaan > 0)
+                <dt>Percobaan daring</dt><dd>{{ $percobaan }} kali belum berhasil</dd>
+            @endif
         </dl>
     </div>
 
