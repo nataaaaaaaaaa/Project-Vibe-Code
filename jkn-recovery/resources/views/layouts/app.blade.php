@@ -8,6 +8,7 @@
     ];
     $aktif = session('skenario', 'sukses');
     $log = session('log', []);
+    $dev = request()->cookie('dev') === '1';
 @endphp
 <!doctype html>
 <html lang="id">
@@ -18,7 +19,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <div class="stage">
+    <div class="stage {{ $dev ? '' : 'tanpa-panel' }}">
         <div class="phone">
             <div class="bar">
                 @hasSection('kembali')
@@ -29,11 +30,13 @@
             <main class="screen">
                 @yield('isi')
             </main>
+            <p class="note disclaimer">Prototipe konsep untuk tugas kuliah, bukan aplikasi resmi BPJS Kesehatan. Semua data dan teks pesan adalah contoh.</p>
         </div>
 
+        @if ($dev)
         <aside class="panel" aria-label="Panel pengembang">
             <h2>Panel pengembang</h2>
-            <p class="note">Prototipe konsep untuk tugas UX. Bukan aplikasi resmi BPJS Kesehatan; semua data dan teks pesan adalah contoh. Pilih skenario, lalu jalankan alur Antrean Online di ponsel.</p>
+            <p class="note">Mode pengembang. Pilih skenario, lalu jalankan alur Antrean Online di ponsel. Buka /dev/keluar untuk menyembunyikan panel ini.</p>
 
             <div class="card">
                 <p class="label">Skenario</p>
@@ -58,6 +61,7 @@
 
             <a class="btn sec" href="{{ route('reset') }}">Mulai ulang prototipe</a>
         </aside>
+        @endif
     </div>
 </body>
 </html>

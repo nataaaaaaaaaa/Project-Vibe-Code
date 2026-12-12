@@ -83,7 +83,20 @@ class AntreanController extends Controller
         session(['pendaftaran' => $data, 'percobaan' => 0]);
         $this->catat('idle (data pendaftaran disimpan)');
 
-        return redirect()->route('antrean.proses');
+        return redirect()->route('antrean.konfirmasi');
+    }
+
+        public function konfirmasi()
+    {
+        if (! session('pendaftaran')) {
+            return redirect()->route('antrean.form');
+        }
+
+        $this->catat('konfirmasi (menunggu persetujuan)');
+
+        return view('antrean.konfirmasi', [
+            'ringkasan' => $this->ringkasan(),
+        ]);
     }
 
     public function proses(Request $request)

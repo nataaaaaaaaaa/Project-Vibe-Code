@@ -12,3 +12,6 @@ Route::post('/antrean/kirim', [AntreanController::class, 'kirim'])->name('antrea
 Route::get('/antrean/hasil/{status}', [AntreanController::class, 'hasil'])->name('antrean.hasil');
 Route::get('/antrean/manual', [AntreanController::class, 'manual'])->name('antrean.manual');
 Route::get('/reset', [AntreanController::class, 'reset'])->name('reset');
+Route::get('/dev', fn () => redirect()->route('beranda')->withCookie(cookie('dev', '1', 60 * 24 * 7)))->name('dev');
+Route::get('/dev/keluar', fn () => redirect()->route('beranda')->withCookie(cookie()->forget('dev')))->name('dev.keluar');
+Route::get('/antrean/konfirmasi', [AntreanController::class, 'konfirmasi'])->name('antrean.konfirmasi');

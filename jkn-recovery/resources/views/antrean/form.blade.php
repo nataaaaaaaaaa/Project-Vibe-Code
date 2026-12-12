@@ -43,6 +43,6 @@
             <p style="color:var(--err);margin:0">Data belum lengkap. Periksa pilihan Anda lalu coba lagi.</p>
         @endif
 
-        <button class="btn" type="submit">Daftar</button>
+        <button class="btn" type="submit">Lanjut</button>
     </form>
 @endsection
