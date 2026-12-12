@@ -87,3 +87,49 @@ h3 { font-size: 1.3rem; font-weight: 800; }
   body { padding: 0; }
   .phone { max-width: none; border: 0; border-radius: 0; min-height: 100vh; min-height: 100dvh; }
 }
+
+/* ===== Poles tampilan (v0.4.0) ===== */
+body { background: radial-gradient(circle at 50% -10%, var(--brand-soft), var(--bg) 55%); background-attachment: fixed; }
+
+.phone { box-shadow: 0 10px 40px rgba(11, 110, 79, .14); }
+
+.bar { padding: 16px 18px; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.bar h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .01em; }
+
+.screen { gap: 18px; animation: masuk .25s ease-out; }
+@keyframes masuk { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+
+.lead { font-size: 1.05rem; line-height: 1.5; }
+
+.card { box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+
+.btn { font-size: 1.05rem; box-shadow: 0 2px 6px rgba(11, 110, 79, .25); transition: transform .08s, filter .15s; }
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: scale(.98); }
+.btn.sec { box-shadow: none; }
+
+.tile { transition: transform .08s, border-color .15s; }
+.tile:hover { border-color: var(--brand); }
+.tile:active { transform: scale(.98); }
+.tile strong { font-size: 1.05rem; }
+.tile.utama { box-shadow: 0 2px 8px rgba(11, 110, 79, .18); }
+
+select:focus, .chips span:hover { border-color: var(--brand); }
+.chips span { transition: border-color .15s, background .15s; }
+
+.aksi { gap: 12px; }
+.pill { letter-spacing: .01em; }
+.tiket { text-shadow: 0 1px 0 rgba(0, 0, 0, .04); }
+
+/* ===== Beranda (v0.4.0) ===== */
+.kartu { background: var(--brand); color: var(--brand-ink); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(11, 110, 79, .25); }
+.kartu small { opacity: .92; }
+.kartu .baris { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kartu .nomor { margin: 4px 0; font-size: 1.25rem; font-weight: 700; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.kartu .status { background: var(--brand-ink); color: var(--brand); padding: 4px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+
+.ico { font-size: 1.7rem; line-height: 1; margin-bottom: 4px; }
+.tile.mati { opacity: .78; cursor: default; }
+.tile.mati:hover { border-color: var(--line); }
+.tile.mati:active { transform: none; }
