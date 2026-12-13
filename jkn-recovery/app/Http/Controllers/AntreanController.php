@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class AntreanController extends Controller
 {
-    private const SKENARIO = ['sukses', 'sibuk', 'offline', 'simpan', 'timeout'];
+    private const SKENARIO = ['sukses', 'sibuk', 'offline', 'simpan', 'timeout', 'kartu'];
     private const BATAS = 15; // detik
 
     private function catat(string $teks): void
@@ -46,6 +46,16 @@ class AntreanController extends Controller
         ];
     }
 
+    private function dataKartu(): array
+    {
+        return [
+            'Nama' => 'Rani (data contoh)',
+            'Nomor kartu' => '0000 0000 0000',
+            'NIK' => '0000 0000 0000 0000',
+            'Faskes tingkat pertama' => 'Puskesmas Contoh Sejahtera',
+        ];
+    }
+
     public function beranda()
     {
         return view('beranda', ['nama' => 'Rani']);
@@ -54,7 +64,7 @@ class AntreanController extends Controller
     public function skenario(string $nama)
     {
         abort_unless(in_array($nama, self::SKENARIO), 404);
-        session(['skenario' => $nama, 'percobaan' => 0]);
+        session(['skenario' => $nama, 'percobaan' => 0, 'percobaan_kartu' => 0]);
         $this->catat('skenario: '.$nama);
 
         return redirect()->route('beranda');
@@ -86,7 +96,7 @@ class AntreanController extends Controller
         return redirect()->route('antrean.konfirmasi');
     }
 
-        public function konfirmasi()
+    public function konfirmasi()
     {
         if (! session('pendaftaran')) {
             return redirect()->route('antrean.form');
@@ -125,7 +135,8 @@ class AntreanController extends Controller
         // Supaya gagal terus, ganti angka 2 di bawah menjadi 99.
         $pulih = $tunggu || session('percobaan') >= 2;
 
-        if ($skenario === 'sukses' || $pulih) {
+        // Skenario "kartu" hanya untuk Kartu Digital; alur antrean tetap berhasil.
+        if (in_array($skenario, ['sukses', 'kartu']) || $pulih) {
             session(['nomor' => 'A-0'.random_int(20, 79)]);
 
             return response()->json(['hasil' => 'sukses', 'tunda' => 3]);
@@ -138,7 +149,8 @@ class AntreanController extends Controller
 
     public function hasil(string $status)
     {
-        abort_unless(in_array($status, self::SKENARIO), 404);
+        // Skenario "kartu" tidak punya layar hasil antrean.
+        abort_unless(in_array($status, array_diff(self::SKENARIO, ['kartu'])), 404);
 
         if (! session('pendaftaran')) {
             return redirect()->route('antrean.form');
@@ -179,6 +191,48 @@ class AntreanController extends Controller
             'ringkasan' => $this->ringkasan(),
             'nomor' => session('nomor', 'A-000'),
         ]);
+    }
+
+    public function kartu(Request $request)
+    {
+        if ($request->boolean('baru')) {
+            session(['percobaan_kartu' => 0]);
+        }
+
+        return view('kartu.muat', [
+            'batas' => self::BATAS,
+            'muatUrl' => route('kartu.muat'),
+        ]);
+    }
+
+    public function kartuMuat()
+    {
+        $percobaan = session('percobaan_kartu', 0) + 1;
+        session(['percobaan_kartu' => $percobaan]);
+        $this->catat('kartu: memuat (percobaan ke-'.$percobaan.')');
+
+        // Skenario "kartu": gagal pada percobaan pertama, pulih pada percobaan ke-2.
+        $gagal = session('skenario') === 'kartu' && $percobaan < 2;
+
+        return response()->json($gagal
+            ? ['hasil' => 'gagal', 'tunda' => 4]
+            : ['hasil' => 'sukses', 'tunda' => 2]);
+    }
+
+    public function kartuHasil(string $status)
+    {
+        abort_unless(in_array($status, ['sukses', 'gagal']), 404);
+        $this->catat($status === 'sukses' ? 'kartu: tampil' : 'error_kartu');
+
+        return view('kartu.hasil', [
+            'status' => $status,
+            'data' => $this->dataKartu(),
+        ]);
+    }
+
+    public function kartuCadangan()
+    {
+        return view('kartu.cadangan', ['data' => $this->dataKartu()]);
     }
 
     public function manual()

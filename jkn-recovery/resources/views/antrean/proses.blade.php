@@ -5,13 +5,13 @@
 @section('isi')
     <div class="center">
         <div class="spinner" aria-hidden="true"></div>
-        <div class="status" id="status" aria-live="polite">Memeriksa data peserta…</div>
+        <div class="status" id="status" role="status" aria-live="polite">Memeriksa data peserta…</div>
         <p class="lead" id="keterangan">Jangan tutup layar ini. Data Anda sedang diproses.</p>
     </div>
 
     <div>
         <div class="meter" aria-hidden="true"><b id="meter"></b></div>
-        <p class="note" id="waktu">Sudah 0 detik, batas waktu {{ $batas }} detik</p>
+        <p class="note" id="waktu">Menunggu 0 dari {{ $batas }} detik</p>
     </div>
 
     <a class="btn sec" href="{{ route('antrean.form') }}">Batalkan dan ubah data</a>
@@ -36,7 +36,11 @@
 
         const timer = setInterval(() => {
             detik++;
-            waktu.textContent = 'Sudah ' + detik + ' detik, batas waktu ' + batas + ' detik';
+
+            // Pengaman: tidak ada jawaban sampai batas waktu, anggap timeout.
+            if (tunda === null && detik >= batas) { hasil = 'timeout'; tunda = detik; }
+
+            waktu.textContent = 'Menunggu ' + Math.min(detik, batas) + ' dari ' + batas + ' detik';
             meter.style.width = Math.min(100, detik / batas * 100) + '%';
 
             if (detik === 1) status.textContent = 'Menyimpan pendaftaran…';

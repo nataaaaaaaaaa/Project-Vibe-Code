@@ -23,11 +23,11 @@
             <strong>Antrean Online</strong>
             <small>Daftar antrean faskes</small>
         </a>
-        <div class="tile mati" aria-disabled="true">
+        <a class="tile utama" href="{{ route('kartu', ['baru' => 1]) }}">
             <span class="ico" aria-hidden="true">🪪</span>
             <strong>Kartu Digital</strong>
-            <small>Belum tersedia di prototipe</small>
-        </div>
+            <small>Tampilkan kartu peserta</small>
+        </a>
         <div class="tile mati" aria-disabled="true">
             <span class="ico" aria-hidden="true">📍</span>
             <strong>Cari Faskes</strong>
@@ -42,6 +42,6 @@
 
     <div class="card soft">
         <p class="label">Mulai dari sini</p>
-        <p class="lead" style="color:var(--ink)">Ketuk Antrean Online untuk mendaftar antrean di faskes Anda.</p>
+        <p class="lead" style="color:var(--ink)">Pilih menu yang ingin Anda gunakan, misalnya Antrean Online atau Kartu Digital.</p>
     </div>
 @endsection

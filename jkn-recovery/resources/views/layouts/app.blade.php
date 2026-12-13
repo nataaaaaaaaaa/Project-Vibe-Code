@@ -5,6 +5,7 @@
         'offline' => ['Tidak ada koneksi', 'Sinyal terputus, data tetap tersimpan di layar'],
         'simpan'  => ['Gagal menyimpan persetujuan', 'Kasus konfirmasi pasien baru yang berputar'],
         'timeout' => ['Loading terlalu lama', 'Batas waktu 15 detik, lalu layar pemulihan'],
+        'kartu'   => ['Kartu digital gagal', 'Kartu tidak tampil, ada data cadangan untuk petugas'],
     ];
     $aktif = session('skenario', 'sukses');
     $log = session('log', []);

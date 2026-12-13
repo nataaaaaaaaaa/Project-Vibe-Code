@@ -40,3 +40,24 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), da
 - Alur pendaftaran antrean: pilih faskes, poli, tanggal, lalu konfirmasi.
 
 [Belum dirilis]: https://github.com/nataaaaaaaaaa/Project-Vibe-Code/compare/main...HEAD
+
+## [0.4.0] - 2026-12-12
+
+### Ditambahkan
+- Layar Konfirmasi sebelum pendaftaran dikirim (alur: Beranda, Form, Konfirmasi, Loading, Hasil).
+- Mode pengembang lewat `/dev` dan `/dev/keluar`; panel pengembang tersembunyi untuk responden.
+- Kartu peserta contoh dan ikon menu di beranda.
+- Keterangan "bukan aplikasi resmi BPJS Kesehatan" di bawah ponsel.
+- Pengaman layar loading: tanpa jawaban setelah 15 detik otomatis pindah ke layar pemulihan.
+
+### Diubah
+- Tampilan penuh di HP (tanpa bingkai ponsel pada layar kecil).
+- Poles tampilan: bayangan, transisi, dan umpan balik sentuhan pada tombol dan menu.
+- Tombol di form berlabel "Lanjut" karena kini menuju Konfirmasi.
+- Urutan tombol layar error: aksi utama, aksi kedua, lalu Bantuan.
+- Label status data pada layar error diperjelas menjadi "Isian Anda masih aman di layar ini".
+- Teks hitung detik pada layar loading diperjelas.
+
+### Diperbaiki
+- Menu di luar lingkup tidak lagi berupa tombol yang tidak berfungsi.
+- Kalimat "0 kali belum berhasil" tidak lagi muncul di layar daftar langsung di faskes.
